@@ -85,6 +85,8 @@ body.editing .ebanner{display:flex}
 .kr.off{padding:0 5%}
 .kside{width:clamp(78px,20vw,170px);display:flex;flex-direction:column;gap:10px}
 .kside button{border:3px solid #111827;border-radius:18px;font-weight:700}
+.kclr{flex:.8;background:#E7E3D8;color:#1F2A37;font-size:clamp(15px,min(3.8vh,4.2vw),30px);padding:0 2px;line-height:1.05}
+.kall{background:#FFB7B7}
 .kx{flex:1;background:#E7E3D8;color:#E5252A;font-size:clamp(28px,6vh,48px)}
 .kspeak{flex:2;background:#3DD16B;color:#000;font-size:clamp(15px,min(4.5vh,4.2vw),36px);padding:0}
 .clear{background:#E7E3D8;color:#1F2A37}
@@ -162,6 +164,8 @@ body.editing .ebanner{display:flex}
 </div>
 <div class="kside">
 <button type="button" class="kx" id="kx" aria-label="Exit keyboard">X</button>
+<button type="button" class="kclr" id="kclr">Clear</button>
+<button type="button" class="kclr kall" id="kall">Clear ALL</button>
 <button type="button" class="kspeak" id="kspeak">Speak</button>
 </div>
 </div>
@@ -425,6 +429,8 @@ function openKb() { typed = ''; showTyped(); kb.hidden = false; }
 function closeKb() { kb.hidden = true; typed = ''; showTyped(); try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} }
 $('typebtn').addEventListener('click', openKb);
 $('kx').addEventListener('click', closeKb);
+$('kclr').addEventListener('click', function () { typed = typed.replace(/\s+$/, '').replace(/\S+$/, ''); showTyped(); });
+$('kall').addEventListener('click', function () { typed = ''; showTyped(); try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} });
 $('kspeak').addEventListener('click', function () { if (typed.trim()) say(typed.trim()); });
 $('keys').addEventListener('click', function (e) {
 var b = e.target.closest ? e.target.closest('button[data-k]') : null;
