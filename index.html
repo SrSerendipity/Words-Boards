@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-:root{--ink:#1F2A37;--bg:#FBF9F4;--sq:min(clamp(96px,13vh,132px),calc((100vw - 28px - 40px) / 3));--th:clamp(56px,min(7.9vh,9vw),88px);--ic:clamp(24px,min(3.8vh,4.6vw),42px)}
+:root{--ink:#1F2A37;--bg:#FBF9F4;--sq:min(clamp(96px,13vh,132px),calc((100vw - 28px - 40px) / 3.5));--th:clamp(56px,min(7.9vh,9vw),88px);--ic:clamp(24px,min(3.8vh,4.6vw),42px)}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
 body{min-height:100vh;min-height:100dvh;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -92,10 +92,8 @@ body.editing .ebanner{display:flex}
 .speak{background:#1F2A37;color:#fff}
 .typebtn{background:#CFE3FF;color:#1F2A37}
 .drawbtn{background:#FDE68A;color:#1F2A37}
-.sq.sp{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:54fr 46fr}
-.sq.sp .speak{grid-column:1/-1}
-.sq.sp .typebtn,.sq.sp .drawbtn{border-top:3px solid #111827}
-.sq.sp .drawbtn{border-left:3px solid #111827}
+.sq.sp{width:calc(var(--sq) * 1.5)}
+.sq.sp .typebtn,.sq.sp .drawbtn{border-left:3px solid #111827}
 .mt{display:block;width:100%}
 .mt img{height:1.5em;width:1.5em;object-fit:cover;vertical-align:middle;border:1.5px solid #1F2A37;border-radius:6px;margin:0 3px}
 .dcap{width:100%;box-sizing:border-box;height:46px;font-size:18px;border:2px solid var(--ink);border-radius:10px;padding:0 10px}
@@ -129,7 +127,7 @@ body.editing .ebanner{display:flex}
 @media (min-width:700px) and (max-width:859px) and (orientation:portrait){
 .g4,.g3{flex:1 1 calc(50% - 14px)}
 .g6,.g8,.grp[data-g="little"]{flex:0 0 100%}
-:root{--sq:min(clamp(104px,12vh,140px),calc((100vw - 28px - 40px) / 3))}
+:root{--sq:min(clamp(104px,12vh,140px),calc((100vw - 28px - 40px) / 3.5))}
 }
 @media (max-width:599px){
 :root{--th:84px;--ic:44px}
@@ -150,7 +148,7 @@ body.editing .ebanner{display:flex}
 .gh{font-size:17px}
 }
 @media (max-width:599px){
-:root{--sq:min(96px,calc((100vw - 28px - 32px) / 3))}
+:root{--sq:min(96px,calc((100vw - 28px - 32px) / 3.5))}
 .mid{gap:12px}.rt{gap:12px}
 }
 @media (min-width:640px){
