@@ -125,7 +125,6 @@ body.editing .ebanner{display:flex}
 <main class="board" id="board">
 <header class="head full"><h1 class="title">WORDS Board</h1><button type="button" class="editbtn" id="editbtn" aria-pressed="false">Edit</button></header>
 <div class="msg full" id="msg" aria-live="polite"></div>
-<div class="ebanner full" id="ebanner">Edit mode: tap any word to change its text or picture, or remove it. <button type="button" id="reset">Reset all words</button></div>
 <div class="mid full" id="mid">
 <div class="sq yn" role="group" aria-label="No or Yes">
 <button type="button" class="no" data-say="No">No</button>
@@ -176,12 +175,12 @@ var GROUPS = [
 { id: 'questions', name: 'Questions', color: '#CDB8F0', span: 'g4', words: ['what','where','who','when','why','how','which'] },
 { id: 'little', name: 'Little words', color: '#E4E2DB', rule: '#D2CEC2', span: 'g4', words: ['more','all done','not','again','on','in','up','down','here','big','little'] },
 { id: 'verbs', name: 'Verbs', color: '#A8DDA0', span: 'g6', words: ['want','go','stop','help','like','make','get','look','play','eat','drink','open','put','need','come'] },
-{ id: 'nouns', name: 'Nouns', color: '#FFC58A', span: 'g3', words: ['water','snack','bathroom','home','school','tablet','music','outside'] },
+{ id: 'nouns', name: 'Nouns', color: '#FFC58A', span: 'g3', words: ['water','souvlaki','bathroom','home','school','tablet','music','outside'] },
 { id: 'social', name: 'Social', color: '#F6B8CE', span: 'g3', words: ['please','thank you','hi','bye','sorry','wait','my turn','break'] }
 ];
 function $(id) { return document.getElementById(id); }
 function hasIcon(k) { return Object.prototype.hasOwnProperty.call(ICONS, k); }
-function autoK(w) { var k = w.toLowerCase(); return hasIcon(k) ? k : ''; }
+function autoK(w) { var k = w.toLowerCase(); if (k === 'souvlaki') return 'thank you'; return hasIcon(k) ? k : ''; }
 function iconSvg(k) { return '<svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="#1F2A37" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' + ICONS[k] + '</g></svg>'; }
 function groupById(id) { for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i].id === id) return GROUPS[i]; return null; }
 function defaults() {
@@ -339,19 +338,6 @@ if (!cur || editI < 0) return;
 items[cur.id].splice(editI, 1);
 save(); fill(cur); closeBar();
 }
-var resetTimer = null;
-$('reset').addEventListener('click', function () {
-var b = $('reset');
-if (!resetTimer) {
-b.textContent = 'Tap again to reset';
-resetTimer = setTimeout(function () { resetTimer = null; b.textContent = 'Reset all words'; }, 4000);
-return;
-}
-clearTimeout(resetTimer); resetTimer = null; b.textContent = 'Reset all words';
-items = defaults(); save();
-GROUPS.forEach(fill);
-if (cur) closeBar();
-});
 $('picker').addEventListener('click', function (e) {
 var b = e.target.closest ? e.target.closest('button') : null;
 if (!b) return;
