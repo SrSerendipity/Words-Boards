@@ -405,6 +405,9 @@ body.editing .gh::after{content:' \270E';color:#2563EB}
 .dicerow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;min-height:100px}
 .dicerow .die{width:var(--ds,130px);height:var(--ds,130px)}
 .dtools button:disabled{opacity:.4;cursor:default}
+@media (max-width:620px){.arow{flex-wrap:wrap}.arow input{flex:1 1 100%;min-height:48px}.arow .abtn{flex:1 1 0}.arow #akb{flex:0 0 52px}}
+body.adding .dock{display:none}
+.addbar{max-height:64vh;max-height:64dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .bgcard{grid-column:1/-1}
 .bgtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .bgtab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px 5px;border:1.5px solid var(--ink);border-radius:12px;background:#F1EFE8;font-weight:800;font-size:clamp(10px,2.9vw,15px);color:var(--ink);min-height:62px;line-height:1.1}
@@ -726,7 +729,7 @@ if (mig) { try { localStorage.setItem(NKEY, JSON.stringify(items)); } catch (e) 
 function save() { try { localStorage.setItem(NKEY, JSON.stringify(items)); } catch (e) {} try { if (window.__wwRefresh) window.__wwRefresh(); } catch (e) {} }
 var SKEY = 'words-board-seed', seeded = 0;
 try { seeded = +localStorage.getItem(SKEY) || 0; } catch (e) {}
-if (seeded < 27) {
+if (seeded < 28) {
 var ADDS = [['people', 'Papous', 'Freddie'], ['questions', 'yesterday'], ['questions', 'today'], ['questions', 'tomorrow'], ['verbs', 'give'], ['verbs', 'sleep'], ['verbs', 'wash'], ['verbs', 'sit'], ['verbs', 'share'], ['verbs', 'listen']];
 if (seeded < 2) ADDS.forEach(function (a) {
 var arr = items[a[0]];
@@ -840,6 +843,9 @@ fd24.forEach(function (x) { if (x.w.toLowerCase() === 'souvlaki') { sv24 = true;
 if (!sv24) fd24.unshift({ w: 'souvlaki', k: 'wrap' });
 items.food = fd24;
 }
+if (seeded < 28) {
+(items.food || []).forEach(function (x) { if (x.w.toLowerCase() === 'borsche' || x.w.toLowerCase() === 'borshe' || x.w.toLowerCase() === 'borche') x.w = 'Borscht'; });
+}
 if (seeded < 27) {
 var an27 = items.animals || [];
 if (!an27.some(function (x) { return x.w.toLowerCase() === 'panda'; })) an27.push({ w: 'panda', k: 'panda' });
@@ -850,7 +856,7 @@ if (seeded < 26) {
 }
 if (seeded < 25) {
 var fd25 = items.food || [];
-if (!fd25.some(function (x) { return /^bors/i.test(x.w); })) { var si25 = -1; fd25.forEach(function (x, i) { if (x.w.toLowerCase() === 'souvlaki') si25 = i; }); fd25.splice(si25 + 1, 0, { w: 'Borsche', k: 'thank you', el: 'Μπορς', ru: 'Борщ' }); }
+if (!fd25.some(function (x) { return /^bors/i.test(x.w); })) { var si25 = -1; fd25.forEach(function (x, i) { if (x.w.toLowerCase() === 'souvlaki') si25 = i; }); fd25.splice(si25 + 1, 0, { w: 'Borscht', k: 'thank you', el: 'Μπορς', ru: 'Борщ' }); }
 items.food = fd25;
 }
 if (seeded < 23) {
@@ -898,7 +904,7 @@ if (seeded < 2) items.nouns = (items.nouns || []).filter(function (x) { return M
 GROUPS.forEach(function (g) { (items[g.id] || []).forEach(function (x) { if (!x.k) x.k = autoK(x.w); }); });
 (items.adjectives || []).forEach(function (x) { if (x.w.toLowerCase() === 'clean') x.k = ''; });
 save();
-try { localStorage.setItem(SKEY, '27'); } catch (e) {}
+try { localStorage.setItem(SKEY, '28'); } catch (e) {}
 }
 
 var msgWords = [];
@@ -2116,8 +2122,8 @@ inp.focus();
 if (it) inp.select();
 setTimeout(function () {
 var t = document.querySelector('[data-g="' + id + '"]');
-if (t && t.scrollIntoView) t.scrollIntoView({ block: 'start', behavior: 'smooth' });
-}, 300);
+if (t && t.scrollIntoView) t.scrollIntoView({ block: 'start', behavior: 'auto' });
+}, 120);
 }
 function closeBar() {
 $('addbar').classList.remove('open');
