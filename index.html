@@ -711,9 +711,10 @@ var gw = document.querySelector('.groups');
 if (!gw) return;
 var grid = getComputedStyle(gw).display === 'grid';
 gw.querySelectorAll('.grp').forEach(function (s) {
-if (!grid) { s.style.gridRowEnd = ''; return; }
+if (!grid) { s.style.gridRowEnd = ''; s.removeAttribute('data-n'); return; }
 var n = Math.ceil((s.offsetHeight + 12) / 8);
-if (s.getAttribute('data-n') !== String(n)) { s.setAttribute('data-n', n); s.style.gridRowEnd = 'span ' + n; }
+var want = 'span ' + n;
+if (s.getAttribute('data-n') !== String(n) || s.style.gridRowEnd !== want) { s.setAttribute('data-n', n); s.style.gridRowEnd = want; }
 });
 }
 (function () {
