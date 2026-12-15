@@ -521,6 +521,8 @@ html.bgnoscroll,html.bgnoscroll body{overflow:hidden}
 }
 @media (orientation:landscape){.bgcard.bgfull>h3{display:none}.bgcard.bgfull>.bgtabs{margin-top:44px}.bgcard.bgfull .bgbar{margin-top:6px}}
 @media (orientation:landscape){.bgcard.bgfull .bgtabs{grid-template-columns:repeat(4,1fr);gap:5px}.bgcard.bgfull .bgtab{min-height:46px;flex-direction:column;gap:1px;padding:4px 2px 3px;font-size:10.5px;border-radius:10px}.bgcard.bgfull .bgtab svg{width:24px;height:24px}.bgcard.bgfull .sdkey{min-height:40px}.bgcard.bgfull .bgextra{margin-top:6px}}
+@media (orientation:portrait){.bgcard.bgfull{padding-left:6px;padding-right:6px}.bgcard.bgfull .bgboard{width:min(100%,calc(100dvh - 235px),900px)}.bgcard.bgfull:has(.sdpad) .bgboard{width:min(100%,calc(100dvh - 365px),900px)}}
+@media (orientation:portrait){.bgcard.bgfull{padding-left:6px;padding-right:6px;justify-content:center;gap:2px}.bgcard.bgfull>h3{align-self:stretch}.bgcard.bgfull .bgboard{width:min(100%,calc(100dvh - 265px),900px)}.bgcard.bgfull .bgbar{margin-top:10px}.bgcard.bgfull .bgstat{margin-top:10px}.bgcard.bgfull .bgscore{margin-bottom:6px}}
 
 </style>
 </head>
