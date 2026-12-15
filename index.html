@@ -448,14 +448,13 @@ html.bgnoscroll,html.bgnoscroll body{overflow:hidden}
 .bgcard.bgfull{position:fixed;inset:0;z-index:95;margin:0;border-radius:0;border:0;overflow:auto;background:var(--bg);padding:12px 14px 22px;max-height:none;-webkit-overflow-scrolling:touch}
 .bgcard.bgfull .bgboard,.bgcard.bgfull .bgextra{width:min(100%,calc(100vh - 250px),640px);width:min(100%,calc(100dvh - 250px),640px)}
 .bgcard.bgfull .bgextra{width:min(100%,640px)}
-@media (orientation:landscape) and (max-height:620px){
-.bgcard.bgfull{display:grid;grid-template-columns:min(calc(100vw - 340px),calc(100dvh - 24px)) 1fr;column-gap:16px;align-content:start;align-items:start}
-.bgcard.bgfull .bgboard{grid-column:1;grid-row:1/8;width:100%;margin:0}
-.bgcard.bgfull>h3,.bgcard.bgfull>.bgtabs,.bgcard.bgfull>.bgbar,.bgcard.bgfull>.bgstat,.bgcard.bgfull>.bgscore,.bgcard.bgfull>.bgextra{grid-column:2}
-.bgcard.bgfull>.bgextra{width:100%;margin-top:8px}
+@media (orientation:landscape){.bgcard.bgfull{display:grid;grid-template-columns:min(calc(100vw - 340px),calc(100dvh - 24px)) 1fr;column-gap:16px;align-content:start;align-items:start;grid-template-rows:repeat(7,max-content) 1fr}.bgcard.bgfull .bgboard{grid-column:1;grid-row:1/9;width:100%;margin:0}.bgcard.bgfull>h3,.bgcard.bgfull>.bgtabs,.bgcard.bgfull>.bgbar,.bgcard.bgfull>.bgstat,.bgcard.bgfull>.bgscore,.bgcard.bgfull>.bgextra{grid-column:2}.bgcard.bgfull>.bgextra{width:100%;margin-top:8px}}
+.bgcard.bgfull{padding-top:56px}.bgcard.bgfull>*{flex-shrink:0}
+@media (orientation:landscape){.bgcard.bgfull>.bgtabs{margin-top:34px}.bgcard.bgfull{padding-top:12px}.bgcard.bgfull .bgboard{width:min(100%,calc(100dvh - 24px))}}
+.ggrid>.bgcard.bgfull{position:fixed!important;inset:0;margin:0!important}
 .bgcard.bgfull .bgtabs{grid-template-columns:repeat(2,1fr)}
 .bgcard.bgfull .bgtab{min-height:46px;flex-direction:row;justify-content:center;gap:6px;font-size:13px}.bgcard.bgfull .bgtab svg{width:26px;height:26px}
-}
+@media (orientation:portrait){.bgcard.bgfull .bgboard,.bgcard.bgfull .bgextra{margin-left:auto;margin-right:auto}.bgcard.bgfull .bgboard{width:min(100%,calc(100dvh - 390px),760px)}}
 .bgcard>h3{padding:0 46px}
 
 .bgcard>h3{text-transform:uppercase;letter-spacing:.1em;font-size:17px}
@@ -704,7 +703,7 @@ if (mig) { try { localStorage.setItem(NKEY, JSON.stringify(items)); } catch (e) 
 function save() { try { localStorage.setItem(NKEY, JSON.stringify(items)); } catch (e) {} try { if (window.__wwRefresh) window.__wwRefresh(); } catch (e) {} }
 var SKEY = 'words-board-seed', seeded = 0;
 try { seeded = +localStorage.getItem(SKEY) || 0; } catch (e) {}
-if (seeded < 24) {
+if (seeded < 25) {
 var ADDS = [['people', 'Papous', 'Freddie'], ['questions', 'yesterday'], ['questions', 'today'], ['questions', 'tomorrow'], ['verbs', 'give'], ['verbs', 'sleep'], ['verbs', 'wash'], ['verbs', 'sit'], ['verbs', 'share'], ['verbs', 'listen']];
 if (seeded < 2) ADDS.forEach(function (a) {
 var arr = items[a[0]];
@@ -818,6 +817,11 @@ fd24.forEach(function (x) { if (x.w.toLowerCase() === 'souvlaki') { sv24 = true;
 if (!sv24) fd24.unshift({ w: 'souvlaki', k: 'wrap' });
 items.food = fd24;
 }
+if (seeded < 25) {
+var fd25 = items.food || [];
+if (!fd25.some(function (x) { return /^bors/i.test(x.w); })) { var si25 = -1; fd25.forEach(function (x, i) { if (x.w.toLowerCase() === 'souvlaki') si25 = i; }); fd25.splice(si25 + 1, 0, { w: 'Borsche', k: 'soup', el: 'Μπορς', ru: 'Борщ' }); }
+items.food = fd25;
+}
 if (seeded < 23) {
 var nm23 = items.numbers || [], have23 = {};
 nm23.forEach(function (x) { have23[x.w] = 1; });
@@ -863,7 +867,7 @@ if (seeded < 2) items.nouns = (items.nouns || []).filter(function (x) { return M
 GROUPS.forEach(function (g) { (items[g.id] || []).forEach(function (x) { if (!x.k) x.k = autoK(x.w); }); });
 (items.adjectives || []).forEach(function (x) { if (x.w.toLowerCase() === 'clean') x.k = ''; });
 save();
-try { localStorage.setItem(SKEY, '24'); } catch (e) {}
+try { localStorage.setItem(SKEY, '25'); } catch (e) {}
 }
 
 var msgWords = [];
